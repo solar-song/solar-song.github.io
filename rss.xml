@@ -5,6 +5,23 @@
   <link>https://solar-song.github.io</link>
   <description>Ctrl+Craft updates</description>
   <item>
+    <title>聊聊本地小模型与 AI 编程</title>
+    <link>https://solar-song.github.io/posts/2026-12-04.html</link>
+    <guid isPermaLink="true">https://solar-song.github.io/posts/2026-12-04.html</guid>
+    <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
+    <description><![CDATA[跑本地小模型的一些发散联想]]></description>
+    <content:encoded><![CDATA[<h2 id="最近跑本地小模型时的一些心得感想意识流">最近跑本地小模型时的一些心得感想意识流</h2>
+<p><img src="https://solar-song.github.io/posts/img/2026-12-04.jpg" alt="vibe coding image"></p>
+<p>说个好笑的发现：同一台机器上跑 Local LLM，Linux 比 Windows 11 省电得多，而且几乎不怎么发热。最直观的感受是 tps 稳得一批，完全可以长时间连续跑；反观 Win11，也就开头半小时能维持很高的 tps，紧接着就因为发热降频，后面越跑越慢。</p>
+<p>还有一点挺让人感慨的——现在 Local LLM 属实相当能打。哪怕是 Qwen 3.8 的 Q3 量化版本，表现也很顶了，one shot 就能搓出一个能玩的 Super Mario 风格闯关小游戏。作为日常写代码的助手，这种能力完全够用，甚至超出预期。</p>
+<p>当然，我个人是不太推荐那种纯靠玄学抽卡的 vibe coding 的。我觉得有 AI 参与、但又真正靠谱的工作流，应该是不懂就问 AI，然后自己上手去试错、搞懂架构原理。可以让 AI 帮忙生成代码甚至少敲键盘，但前提是自己要看得懂自己做的项目，这些代码到底在干嘛。不然随着版本不断迭代，就会逐渐演变成屎山代码，越来越无法维护。AI的出现感觉对程序员提出了新的要求，要理解软件设计，顶层架构。程序员这个工作感觉在从纯粹的“编程“逐渐迁移到设计架构功能，然后让AI去实现，然后人类code review这个循环。</p>
+<p>而且，这种“人定架构与边界、AI 负责具体实现与跑通”的工作方式，其实并不一定要死守着云端巨无霸模型。很多日常写代码、搭原型、做内部小工具的迭代循环，本地跑着小模型就能高频完成，不需要什么都调用云端大模型。</p>
+<p>我还是觉得 Local LLM 将是 AI 应用很重要的未来方向之一。尤其是当本地小模型和量化版本越来越能打之后，那种动不动就疯狂烧电、堆砌庞大数据中心的路子，就显得相当不可理喻。说到底，在绝大多数日常生活和办公场景里，我们真的需要最顶尖、最烧算力的巨无霸模型来杀鸡用牛刀吗？在我看来未必喔。</p>
+<p>BTW，最近几个月的各种测试，发现ollama太慢没效率，llama.cpp跑本地模型很不错，稳定且丝滑。我上周又马不停蹄去折腾了在fedora上安装了strata尝试跑qwen 3.8 next flash... 啊可惜内存不够啊好像48G内存以上才更适合这个。<strong>strata郑重推荐给拥有64GB内存12GB VRAM以上显卡的朋友们。</strong></p>
+<p>至于我嘛，最近又发现了一个好玩的跑local llm的东西，等我测试完了，会更新一篇使用心得发布在这里。</p>
+]]></content:encoded>
+  </item>
+  <item>
     <title>Taskwarrior for Beginners: A Command-Line To-Do List That Gets Out of Your Way</title>
     <link>https://solar-song.github.io/posts/2026-11-23.html</link>
     <guid isPermaLink="true">https://solar-song.github.io/posts/2026-11-23.html</guid>

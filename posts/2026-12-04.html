@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>聊聊本地小模型与 AI 编程 | Ctrl+Craft</title>
+  <meta name="description" content="跑本地小模型的一些发散联想">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:wght@300..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <!-- Highlight.js themes (light/dark) -->
+  <link id="code-theme-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css">
+  <link id="code-theme-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+  <script>
+    // Set theme before paint
+    (function () {
+      var t = localStorage.getItem("theme") ||
+        (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+</head>
+<body>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  <a href="#main-content" class="skip">Skip to content</a>
+
+  <header>
+    <div class="wrap header-inner">
+      <a href="../index.html" class="logo">Ctrl+Craft</a>
+      <nav id="nav" aria-label="Main">
+        <button id="menu-btn" class="icon-btn menu-btn" aria-label="Open menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24"><path class="open" d="M3 6h18M3 12h18M3 18h18"/><path class="close" d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+        <ul id="menu">
+          <li><a href="../index.html#posts">Posts</a></li>
+          <li><a href="../about.html">About</a></li>
+          <li>
+            <a href="#" class="icon-btn" aria-label="Search" title="Search">
+              <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+            </a>
+          </li>
+          <li>
+            <button id="theme-btn" class="icon-btn" aria-label="Toggle theme" title="Toggle theme">
+              <svg class="moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
+              <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+    <div class="wrap"><hr></div>
+  </header>
+
+  <main id="main-content" class="wrap page">
+    <nav class="breadcrumb" aria-label="Breadcrumb"></nav>
+
+    <h1 class="page-title" data-reveal>聊聊本地小模型与 AI 编程</h1>
+
+    <div class="prose" data-reveal>
+      <div class="date">Published: <time>Dec 4, 2026</time></div>
+      <h2 id="最近跑本地小模型时的一些心得感想意识流">最近跑本地小模型时的一些心得感想意识流</h2>
+<p><img src="img/2026-12-04.jpg" alt="vibe coding image"></p>
+<p>说个好笑的发现：同一台机器上跑 Local LLM，Linux 比 Windows 11 省电得多，而且几乎不怎么发热。最直观的感受是 tps 稳得一批，完全可以长时间连续跑；反观 Win11，也就开头半小时能维持很高的 tps，紧接着就因为发热降频，后面越跑越慢。</p>
+<p>还有一点挺让人感慨的——现在 Local LLM 属实相当能打。哪怕是 Qwen 3.8 的 Q3 量化版本，表现也很顶了，one shot 就能搓出一个能玩的 Super Mario 风格闯关小游戏。作为日常写代码的助手，这种能力完全够用，甚至超出预期。</p>
+<p>当然，我个人是不太推荐那种纯靠玄学抽卡的 vibe coding 的。我觉得有 AI 参与、但又真正靠谱的工作流，应该是不懂就问 AI，然后自己上手去试错、搞懂架构原理。可以让 AI 帮忙生成代码甚至少敲键盘，但前提是自己要看得懂自己做的项目，这些代码到底在干嘛。不然随着版本不断迭代，就会逐渐演变成屎山代码，越来越无法维护。AI的出现感觉对程序员提出了新的要求，要理解软件设计，顶层架构。程序员这个工作感觉在从纯粹的“编程“逐渐迁移到设计架构功能，然后让AI去实现，然后人类code review这个循环。</p>
+<p>而且，这种“人定架构与边界、AI 负责具体实现与跑通”的工作方式，其实并不一定要死守着云端巨无霸模型。很多日常写代码、搭原型、做内部小工具的迭代循环，本地跑着小模型就能高频完成，不需要什么都调用云端大模型。</p>
+<p>我还是觉得 Local LLM 将是 AI 应用很重要的未来方向之一。尤其是当本地小模型和量化版本越来越能打之后，那种动不动就疯狂烧电、堆砌庞大数据中心的路子，就显得相当不可理喻。说到底，在绝大多数日常生活和办公场景里，我们真的需要最顶尖、最烧算力的巨无霸模型来杀鸡用牛刀吗？在我看来未必喔。</p>
+<p>BTW，最近几个月的各种测试，发现ollama太慢没效率，llama.cpp跑本地模型很不错，稳定且丝滑。我上周又马不停蹄去折腾了在fedora上安装了strata尝试跑qwen 3.8 next flash... 啊可惜内存不够啊好像48G内存以上才更适合这个。<strong>strata郑重推荐给拥有64GB内存12GB VRAM以上显卡的朋友们。</strong></p>
+<p>至于我嘛，最近又发现了一个好玩的跑local llm的东西，等我测试完了，会更新一篇使用心得发布在这里。</p>
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap"><hr></div>
+    <div class="wrap footer-inner">
+      <div class="socials"><a href="https://github.com/solar-song" title="GitHub" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 00-1.3-3.2 4.2 4.2 0 00-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 00-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 00-.1 3.2A4.6 4.6 0 004 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a>
+<a href="https://x.com/solarsong" title="X" aria-label="X"><svg viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20"/></svg></a>
+<a href="https://www.linkedin.com/in/solarsong/" title="LinkedIn" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-4 0v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
+<a href="mailto:fortunecookie555@outlook.com" title="Email" aria-label="Email"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/></svg></a></div>
+      <div class="copy">Copyright &copy; <span id="year">2026</span> &nbsp;—&nbsp; solar-song &nbsp;|&nbsp; All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script>window.__SITE_BASE = "../";</script>
+  <script src="../script.js"></script>
+  <script src="../effects.js"></script>
+</body>
+</html>

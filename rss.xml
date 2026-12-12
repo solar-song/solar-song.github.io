@@ -16,10 +16,11 @@
 <h3 id="the-problem-with-rigid-recurrence">The problem with rigid recurrence</h3>
 <p>By default, Taskwarrior calculates the next occurrence of a recurring task from its original due date. Miss a weekly task by ten days, and the next one can show up already overdue. Miss a few cycles, and you can end up with a pile of tasks that are due right now, all at once. That&#39;s not a plan. That&#39;s a backlog pretending to be a schedule.</p>
 <h3 id="what-this-hook-does">What this hook does</h3>
-<p>The hook watches for one thing: when you complete a recurring task, did you finish it on time or late?</p>
+<p>The hook looks at a recurring task in two situations: while it&#39;s still open after its due date, and when you finally mark it complete. It handles three cases:</p>
 <ul>
-<li><strong>Done on time or early:</strong> Nothing changes. Taskwarrior keeps your original rhythm.</li>
-<li><strong>Done late:</strong> The recurrence countdown restarts from the exact moment you marked it complete.</li>
+<li><strong>Done on time (or early):</strong> Nothing changes. Taskwarrior keeps your original rhythm.</li>
+<li><strong>Overdue and still open:</strong> The next occurrence is held back. Instead of a second copy piling up behind the first, there&#39;s just the one task waiting for you.</li>
+<li><strong>Done late:</strong> The countdown restarts from the exact moment you marked it complete, and the upcoming occurrences shift to match.</li>
 </ul>
 <p>So if your &quot;water the plants&quot; task was due Monday and you finally get to it Thursday, the next watering is scheduled from Thursday. You don&#39;t inherit three days of guilt in the form of an instantly overdue task. You just start again from where you are.</p>
 <h3 id="installation-guide">Installation Guide:</h3>

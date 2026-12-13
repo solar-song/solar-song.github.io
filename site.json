@@ -8,8 +8,9 @@
      "email": "mailto:fortunecookie555@outlook.com"
    },
    "featured-list":{
-   "first":"posts/2026-11-02.html",
-   "second":"posts/2026-10-22.html",
-   "third":"posts/2026-10-30.html"
+   "1":"posts/2026-12-12.html",
+   "2":"posts/2026-11-02.html",
+   "3":"posts/2026-10-22.html",
+   "4":"posts/2026-10-30.html"
    }
 }
